@@ -1,0 +1,119 @@
+{
+  "theme": "dark",
+  "typography": {
+    "primary_font": "Cormorant Garamond, serif",
+    "secondary_font": "Outfit, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "scale": {
+      "h1": "text-5xl sm:text-6xl+ tracking-tighter leading-none font-light",
+      "h2": "text-3xl sm:text-4xl+ tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl tracking-normal",
+      "body": "text-base sm:text-lg leading-relaxed text-[#F5F0E6]/80",
+      "labels": "text-xs uppercase tracking-[0.2em] font-mono"
+    },
+    "rules": "Avoid Inter/Roboto. Emphasize editorial contrast: large serif headings against clean mono/sans details. Never center align paragraphs."
+  },
+  "colors": {
+    "background": "#0A0A0C",
+    "surface": "#121215",
+    "surface_glass": "rgba(18, 18, 21, 0.6)",
+    "text_primary": "#F5F0E6",
+    "text_secondary": "rgba(245, 240, 230, 0.6)",
+    "accents": {
+      "soft_blue": "#8EB5C9",
+      "muted_teal": "#4F7B82",
+      "warm_cream": "#F5F0E6",
+      "subtle_gold": "#C2A77D"
+    },
+    "project_backgrounds": {
+      "sani_tattoo": "#1A1A1A",
+      "seguros_redondo": "#0F171A",
+      "la_divina": "#1A1614",
+      "glops": "#111612"
+    }
+  },
+  "visual_enhancers": {
+    "depth": "Layered z-index structures, CSS perspective for 3D elements, overlapping mockups.",
+    "textures": "Subtle noise overlay (opacity 2-4%), grain textures on backgrounds to prevent a flat digital look. Required for editorial feel.",
+    "glassmorphism": "backdrop-blur-xl bg-[#121215]/60 border-t border-[#F5F0E6]/10",
+    "shadows": "Ambient diffuse shadows (shadow-[0_8px_32px_rgba(0,0,0,0.4)]) rather than harsh drop shadows."
+  },
+  "layouts": {
+    "grid": "Bento-style asymmetry. grid-cols-1 md:grid-cols-12 gap-8 to gap-16.",
+    "spacing": "Generous space mapping: py-24 to py-32 for sections to enforce high negative space and breathing room.",
+    "alignment": "Left-aligned editorial flow. Asymmetrical arrangements to create visual tension."
+  },
+  "components": {
+    "header": {
+      "style": "Sticky top, backdrop-blur-xl bg-[#0A0A0C]/80 border-b border-[#F5F0E6]/10 pt-4 pb-4. DO NOT use completely transparent background.",
+      "behavior": "Transforms and reveals on scroll. Includes Logo, Nav Links, ES/EN selector, Contact CTA, mobile menu."
+    },
+    "hero": {
+      "concept": "Full-screen immersive 3D space. Center circular portrait (GonCiruculo.png) surrounded by layered browser windows, code fragments, and interface pieces.",
+      "technical": "Use CSS `perspective: 1000px;` on container. Apply `transform: translateZ(...) rotateX(...) rotateY(...)` via Framer Motion to floating elements mapped to mouse movement and scroll. No Three.js."
+    },
+    "projects": {
+      "layout": "Scroll-driven sequence of 4 case studies. Sticky project info on left (col-span-4), large overlapping desktop + mobile mockups on right (col-span-8).",
+      "transitions": "Background color shifts to brand-inspired dark hues per project. Logos and screenshots enter with subtle CSS perspective.",
+      "items": [
+        "SaniTattoo Supply 2026",
+        "Seguros Redondo 2026",
+        "La Divina Comedia 2025",
+        "Glops i Llandes 2024"
+      ],
+      "data": "Each project needs: number, client logo, name, year, category, challenge, work, features, stack, live link, repo link, screenshots."
+    },
+    "about": {
+      "layout": "Editorial two-column grid. Left: Text & capability lists grouped by capability (Frontend, Backend & data, Tools, CMS & web). Clean typography, no wall of logos. Right: Real desk photo."
+    },
+    "process": {
+      "layout": "5-step vertical editorial list (Entender, Diseñar, Desarrollar, Probar, Publicar). Mono-spaced numbers."
+    },
+    "timeline": {
+      "layout": "Vertical line timeline for Experience & Education (Web Dev Trainee 2026, IFP DAW 2024-2026, EDEM 2022-2023, CEU 2015-2021). Distinct node indicators."
+    },
+    "footer": {
+      "layout": "Contact CTA with email/GitHub/LinkedIn/Valencia/Download CV. Clean typography, year, socials, back-to-top button, lang indicator."
+    }
+  },
+  "motion": {
+    "libraries": "Framer Motion for scroll reveals, CSS for 3D perspective and transforms.",
+    "patterns": "Scroll-linked sticky sections, parallax scrolling on images, soft opacity/y-axis reveals for text.",
+    "hero_3d": "Mouse-move parallax mapping using Framer Motion `useMotionValue` and `useTransform` to apply CSS rotateX/rotateY to floating code/window fragments."
+  },
+  "accessibility": {
+    "contrast": "Ensure text over images/textures has sufficient contrast. Use APCA guidelines. Ensure active/focus states are distinct.",
+    "prefers_reduced_motion": "Respect prefers-reduced-motion CSS media query to disable aggressive parallax or 3D rotations for accessibility.",
+    "attributes": "CRITICAL: Add data-testid attributes to all interactive elements (buttons, links, form inputs)."
+  },
+  "image_urls": {
+    "desk_photo": {
+      "url": "https://images.unsplash.com/photo-1562034475-0292da13283a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwyfHxkZXZlbG9wZXIlMjB3b3Jrc3BhY2UlMjBkZXNrJTIwZGFya3xlbnwwfHx8fDE3ODU4NzEwOTl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Dark atmospheric developer workspace with desk lamp and laptop.",
+      "category": "about_section"
+    },
+    "project_mockup_desktop": {
+      "url": "https://images.unsplash.com/photo-1634084462412-b54873c0a56d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB3ZWIlMjBkZXNpZ24lMjBsYXlvdXQlMjBtb2NrdXB8ZW58MHx8fHwxNzg1ODcxMDk5fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Modern web layout on desktop screen",
+      "category": "project_showcase"
+    }
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition (e.g., transition: all). This results in breaking transforms. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons. Use proper SVG libraries.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations separate good from extraordinary.",
+    "All interactive and key informational elements MUST include a data-testid attribute.",
+    "DO NOT use completely transparent background in header, overlays, or any surface that has content under it.",
+    "Implement actual ES/EN text toggling where practical, or at least a stateful toggle button.",
+    "Ensure there is no backend dependency as it will be hosted on GitHub Pages / Vercel static."
+  ]
+}
