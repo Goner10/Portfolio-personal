@@ -7,7 +7,6 @@ export default function App() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
-  const handleNavClick = () => setOpen(false);
   const navigate = useNavigate();
   const location = useLocation();
 
