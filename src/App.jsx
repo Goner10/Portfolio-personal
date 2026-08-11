@@ -12,16 +12,19 @@ export default function App() {
 
   function goToSection(sectionId){
     setOpen(false);
+    const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
     if (location.pathname !== "/") {
       navigate("/");
       // Espera a que se pinte la landing antes de hacer scroll
       setTimeout(() => {
         const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (el) el.scrollIntoView({ behavior: scrollBehavior, block: "start" });
       }, 60);
     } else {
       const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) el.scrollIntoView({ behavior: scrollBehavior, block: "start" });
     }
   }
 

@@ -12,6 +12,7 @@
     "deploy": "gh-pages -d dist -b gh-pages -r https://github.com/Goner10/Portfolio-personal.git"
   },
   "dependencies": {
+    "framer-motion": "^13.1.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router": "^6.26.2",
